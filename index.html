@@ -405,6 +405,18 @@
             background-color: #27ae60;
         }
 
+        .btn-edit {
+            background-color: #f39c12;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+
+        .btn-edit:hover {
+            background-color: #e67e22;
+        }
+
         .status-message {
             text-align: center;
             padding: 10px;
@@ -481,6 +493,7 @@
             padding: 12px;
             transition: all 0.3s ease;
             overflow-x: auto;
+            position: relative;
         }
 
         .command-item:hover {
@@ -538,6 +551,199 @@
         .command-item.copied .copy-feedback {
             display: inline;
             color: white;
+        }
+
+        /* Edit Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: #2c3e50;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .modal-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .modal-form-group input,
+        .modal-form-group select,
+        .modal-select-field {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .modal-form-group input:focus,
+        .modal-form-group select:focus,
+        .modal-select-field:focus {
+            border-color: #3498db;
+        }
+
+        .modal-select-field {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 20px;
+            padding-right: 32px;
+            background-color: #fff;
+        }
+
+        .modal-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            border: 2px solid #3498db;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 2001;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-dropdown-menu.active {
+            display: block;
+        }
+
+        .modal-dropdown-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal-dropdown-item:hover {
+            background-color: #ecf0f1;
+        }
+
+        .modal-dropdown-item.selected {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-footer button {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-modal-cancel {
+            background-color: #95a5a6;
+        }
+
+        .btn-modal-cancel:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-modal-save {
+            background-color: #27ae60;
+        }
+
+        .btn-modal-save:hover {
+            background-color: #229954;
         }
 
         .empty-message {
@@ -675,11 +881,22 @@
             .btn-copy {
                 width: 100%;
                 margin-left: 0;
+                margin-bottom: 5px;
+            }
+
+            .btn-edit {
+                width: 100%;
+                margin-left: 0;
             }
 
             .copy-feedback {
                 margin-left: 0;
                 margin-top: 5px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
             }
         }
     </style>
@@ -799,6 +1016,75 @@
         </div>
     </main>
 
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Edit Command</span>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-form-group">
+                    <label>Current Command:</label>
+                    <input type="text" id="currentCommandDisplay" readonly style="background-color: #f5f5f5;">
+                </div>
+
+                <div class="modal-form-group" style="position: relative;">
+                    <label for="modalWordlist">Wordlist Path</label>
+                    <div class="modal-select-field" id="modalWordlist" onclick="toggleModalWordlistDropdown()">
+                        /root/SecLists/Discovery/Web-Content/common.txt
+                    </div>
+                    <div class="modal-dropdown-menu" id="modalWordlistDropdown">
+                        <div class="modal-dropdown-item selected" onclick="selectModalWordlist('/root/SecLists/Discovery/Web-Content/common.txt')">
+                            /root/SecLists/Discovery/Web-Content/common.txt
+                        </div>
+                        <div class="modal-dropdown-item" onclick="selectModalWordlist('/root/SecLists/Discovery/Web-Content/big.txt')">
+                            /root/SecLists/Discovery/Web-Content/big.txt
+                        </div>
+                        <div class="modal-dropdown-item" onclick="selectModalWordlist('/root/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-big.txt')">
+                            /root/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-big.txt
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="modalThreads">Threads</label>
+                    <select id="modalThreads">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="200">200</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+
+                <div class="modal-form-group" id="customThreadsModal" style="display: none;">
+                    <label for="modalCustomThreads">Custom Threads</label>
+                    <input type="text" id="modalCustomThreads" placeholder="Enter custom thread count">
+                </div>
+
+                <div class="modal-form-group">
+                    <label>Output Save Command</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="modalSaveOutput" checked>
+                        <label for="modalSaveOutput">Include "| tee $subdomain.txt"</label>
+                    </div>
+                </div>
+
+                <div class="modal-form-group">
+                    <label>Updated Command Preview:</label>
+                    <input type="text" id="updatedCommandDisplay" readonly style="background-color: #f5f5f5; color: #27ae60; font-weight: bold;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-modal-save" onclick="saveCommandEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div class="footer-content">
             <div class="footer-links">
@@ -824,13 +1110,35 @@
             COPIED_INDICES: 'ffuf_copied_indices'
         };
 
+        let currentEditIndex = null;
+
         // Load data on page load
         document.addEventListener('DOMContentLoaded', function() {
             loadFromStorage();
             setupClickOutside();
             // Restore commands after loading from storage
             restoreCommands();
+            setupModalThreadsDropdown();
         });
+
+        // Setup modal threads dropdown
+        function setupModalThreadsDropdown() {
+            const select = document.getElementById('modalThreads');
+            const customInput = document.getElementById('customThreadsModal');
+            
+            select.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customInput.style.display = 'block';
+                    document.getElementById('modalCustomThreads').focus();
+                } else {
+                    customInput.style.display = 'none';
+                }
+                updateCommandPreview();
+            });
+
+            document.getElementById('modalCustomThreads').addEventListener('input', updateCommandPreview);
+            document.getElementById('modalSaveOutput').addEventListener('change', updateCommandPreview);
+        }
 
         // Setup click outside to close dropdowns
         function setupClickOutside() {
@@ -840,6 +1148,9 @@
                 }
                 if (!event.target.closest('#threadsSelect') && !event.target.closest('#threadsDropdown') && !event.target.closest('#customThreadsInput')) {
                     document.getElementById('threadsDropdown').classList.remove('active');
+                }
+                if (!event.target.closest('#modalWordlist') && !event.target.closest('#modalWordlistDropdown')) {
+                    document.getElementById('modalWordlistDropdown').classList.remove('active');
                 }
             });
         }
@@ -871,6 +1182,12 @@
             dropdown.classList.toggle('active');
         }
 
+        // Toggle modal wordlist dropdown
+        function toggleModalWordlistDropdown() {
+            const dropdown = document.getElementById('modalWordlistDropdown');
+            dropdown.classList.toggle('active');
+        }
+
         // Select wordlist
         function selectWordlist(path) {
             document.getElementById('wordlistSelect').textContent = path;
@@ -883,6 +1200,20 @@
             event.target.classList.add('selected');
             
             saveToStorage();
+        }
+
+        // Select modal wordlist
+        function selectModalWordlist(path) {
+            document.getElementById('modalWordlist').textContent = path;
+            document.getElementById('modalWordlistDropdown').classList.remove('active');
+            
+            // Update selected state
+            document.querySelectorAll('#modalWordlistDropdown .modal-dropdown-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            updateCommandPreview();
         }
 
         // Select threads
@@ -975,6 +1306,38 @@
             }
         }
 
+        // Extract URL from command
+        function extractUrlFromCommand(command) {
+            const match = command.match(/-u (https?:\/\/[^\s/]+)/);
+            return match ? match[1] : null;
+        }
+
+        // Extract wordlist from command
+        function extractWordlistFromCommand(command) {
+            const match = command.match(/-w ([^\s|]+)/);
+            return match ? match[1] : null;
+        }
+
+        // Extract threads from command
+        function extractThreadsFromCommand(command) {
+            const match = command.match(/-t (\d+)/);
+            return match ? match[1] : '10';
+        }
+
+        // Check if command has output save
+        function hasOutputSave(command) {
+            return command.includes('| tee');
+        }
+
+        // Build command from components
+        function buildCommand(url, wordlist, threads, domain, saveOutput = true) {
+            let command = `ffuf -t ${threads} -u ${url}/FUZZ -w ${wordlist}`;
+            if (saveOutput) {
+                command += ` | tee ${domain}.txt`;
+            }
+            return command;
+        }
+
         // Normalize URL
         function normalizeUrl(url) {
             const trimmed = url.trim();
@@ -1026,7 +1389,7 @@
             // Generate commands
             const commands = subdomains.map(url => {
                 const domain = extractDomain(url);
-                const command = `ffuf -t ${threads} -u ${url}/FUZZ -w ${wordlistPath} | tee ${domain}.txt`;
+                const command = buildCommand(url, wordlistPath, threads, domain, true);
                 return command;
             });
             
@@ -1092,6 +1455,13 @@
                 copyButton.onclick = function() {
                     copyToClipboard(command, commandItem, copyButton, index);
                 };
+
+                const editButton = document.createElement('button');
+                editButton.className = 'btn-edit';
+                editButton.innerHTML = '<i class="fas fa-edit"></i> Edit';
+                editButton.onclick = function() {
+                    openEditModal(index, command);
+                };
                 
                 const copyFeedback = document.createElement('span');
                 copyFeedback.className = 'copy-feedback';
@@ -1100,10 +1470,111 @@
                 commandItem.appendChild(lineNumber);
                 commandItem.appendChild(commandText);
                 commandItem.appendChild(copyButton);
+                commandItem.appendChild(editButton);
                 commandItem.appendChild(copyFeedback);
                 
                 commandList.appendChild(commandItem);
             });
+        }
+
+        // Open edit modal
+        function openEditModal(index, command) {
+            currentEditIndex = index;
+            const url = extractUrlFromCommand(command);
+            const wordlist = extractWordlistFromCommand(command);
+            const threads = extractThreadsFromCommand(command);
+            const saveOutput = hasOutputSave(command);
+            
+            document.getElementById('currentCommandDisplay').value = command;
+            document.getElementById('modalWordlist').textContent = wordlist || '';
+            document.getElementById('modalThreads').value = threads;
+            document.getElementById('modalCustomThreads').value = '';
+            document.getElementById('modalSaveOutput').checked = saveOutput;
+            
+            // Reset modal wordlist dropdown
+            document.querySelectorAll('#modalWordlistDropdown .modal-dropdown-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            const selectedItem = Array.from(document.querySelectorAll('#modalWordlistDropdown .modal-dropdown-item'))
+                .find(item => item.textContent.includes(wordlist));
+            if (selectedItem) {
+                selectedItem.classList.add('selected');
+            }
+            
+            // Hide/show custom threads input
+            if (threads === 'custom') {
+                document.getElementById('customThreadsModal').style.display = 'block';
+            } else {
+                document.getElementById('customThreadsModal').style.display = 'none';
+            }
+            
+            updateCommandPreview();
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+            currentEditIndex = null;
+        }
+
+        // Update command preview in modal
+        function updateCommandPreview() {
+            if (currentEditIndex === null) return;
+            
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            const currentCommand = commands[currentEditIndex];
+            const url = extractUrlFromCommand(currentCommand);
+            const domain = extractDomain(url);
+            const wordlist = document.getElementById('modalWordlist').textContent;
+            const threadsSelect = document.getElementById('modalThreads').value;
+            const saveOutput = document.getElementById('modalSaveOutput').checked;
+            
+            let threads = threadsSelect;
+            if (threadsSelect === 'custom') {
+                threads = document.getElementById('modalCustomThreads').value || '10';
+            }
+            
+            const newCommand = buildCommand(url, wordlist, threads, domain, saveOutput);
+            document.getElementById('updatedCommandDisplay').value = newCommand;
+        }
+
+        // Save command edit
+        function saveCommandEdit() {
+            if (currentEditIndex === null) return;
+            
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            const currentCommand = commands[currentEditIndex];
+            const url = extractUrlFromCommand(currentCommand);
+            const domain = extractDomain(url);
+            const wordlist = document.getElementById('modalWordlist').textContent;
+            const threadsSelect = document.getElementById('modalThreads').value;
+            const saveOutput = document.getElementById('modalSaveOutput').checked;
+            
+            if (!wordlist.trim()) {
+                showStatus('Wordlist path cannot be empty', 'error');
+                return;
+            }
+            
+            let threads = threadsSelect;
+            if (threadsSelect === 'custom') {
+                threads = document.getElementById('modalCustomThreads').value.trim();
+                if (!threads) {
+                    showStatus('Please enter custom thread count', 'error');
+                    return;
+                }
+            }
+            
+            const newCommand = buildCommand(url, wordlist, threads, domain, saveOutput);
+            commands[currentEditIndex] = newCommand;
+            localStorage.setItem(STORAGE_KEYS.COMMANDS, JSON.stringify(commands));
+            
+            // Refresh display
+            const copiedIndices = JSON.parse(localStorage.getItem(STORAGE_KEYS.COPIED_INDICES) || '[]');
+            displayCommands(commands, copiedIndices);
+            
+            closeEditModal();
+            showStatus('Command updated successfully', 'success');
         }
 
         // Copy all commands
@@ -1262,6 +1733,13 @@
 
         // Save on textarea change
         document.getElementById('subdomainsTextarea').addEventListener('change', saveToStorage);
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeEditModal();
+            }
+        });
     </script>
 </body>
 </html>
