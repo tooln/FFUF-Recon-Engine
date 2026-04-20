@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>FFUF Recon Engine | Secure Startups LLC</title>
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="Generate ffuf reconnaissance commands for multiple subdomains. Efficient subdomain fuzzing tool for penetration testing.">
+    <meta name="keywords" content="ffuf, subdomain fuzzing, reconnaissance, penetration testing, security testing, command generator">
+    <meta name="author" content="SecureStartups LLC">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="revisit-after" content="7 days">
+    <meta name="language" content="English">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://securestartups.com">
+    <meta property="og:title" content="FFUF Recon Engine | Secure Startups LLC">
+    <meta property="og:description" content="Generate ffuf reconnaissance commands for multiple subdomains.">
+    <meta property="og:image" content="https://securestartups.com/images/og-image.jpg">
+    <meta property="og:site_name" content="SecureStartups LLC">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@securestartups">
+    <meta name="twitter:title" content="FFUF Recon Engine | Secure Startups LLC">
+    <meta name="twitter:description" content="Generate ffuf reconnaissance commands for multiple subdomains.">
+
+    <!-- Technical Optimization -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="theme-color" content="#0A1A3A">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://securestartups.com/ffuf-generator">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8DV3KDZ9G"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D8DV3KDZ9G');
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="icon" type="image/x-icon" href="https://securestartups.com/images/favicon.ico">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            color: #444;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 30px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: #1abc9c;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card.total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .dashboard-card.copied {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+
+        .dashboard-card.remaining {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .dashboard-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .dashboard-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Input Section - New Layout */
+        .input-wrapper {
+            margin-bottom: 30px;
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background-color: #fff;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #3498db;
+            background-color: #fff;
+        }
+
+        .row-fields {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        input[type="text"],
+        .custom-select {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background-color: #fff;
+            font-family: 'Courier New', monospace;
+            transition: border-color 0.3s ease;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        input[type="text"]:focus,
+        .custom-select:focus {
+            border-color: #3498db;
+            background-color: #fff;
+        }
+
+        .custom-select {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 20px;
+            padding-right: 32px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            border: 2px solid #3498db;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ecf0f1;
+        }
+
+        .dropdown-item.selected {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .custom-threads-input {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .custom-threads-input input {
+            width: 100%;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-generate {
+            background-color: #27ae60;
+        }
+
+        .btn-generate:hover {
+            background-color: #229954;
+        }
+
+        .btn-clear {
+            background-color: #e74c3c;
+        }
+
+        .btn-clear:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-copy-all {
+            background-color: #9b59b6;
+        }
+
+        .btn-copy-all:hover {
+            background-color: #8e44ad;
+        }
+
+        .btn-copy-all.copied {
+            background-color: #27ae60;
+        }
+
+        .btn-copy {
+            background-color: #3498db;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-copy:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-copy.copied {
+            background-color: #27ae60;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .status-message.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .output-section {
+            margin-top: 30px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .output-header h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .output-header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .command-count {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        .command-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .command-item {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+            overflow-x: auto;
+        }
+
+        .command-item:hover {
+            background-color: #efefef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .line-number {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: right;
+            padding-right: 10px;
+            border-right: 2px solid #ddd;
+        }
+
+        .command-text {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+        }
+
+        /* Permanent copied state */
+        .command-item.copied {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            border-color: #229954;
+            color: white;
+        }
+
+        .command-item.copied .command-text {
+            color: white;
+        }
+
+        .command-item.copied .line-number {
+            color: rgba(255, 255, 255, 0.8);
+            border-right-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .copy-feedback {
+            font-size: 0.8rem;
+            color: #27ae60;
+            font-weight: 600;
+            margin-left: 10px;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .command-item.copied .copy-feedback {
+            display: inline;
+            color: white;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #1abc9c;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 20px;
+            }
+
+            .logo {
+                margin-bottom: 10px;
+                flex-direction: column;
+            }
+
+            .logo-text {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .row-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .output-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .output-header-right {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-copy-all {
+                width: 100%;
+            }
+
+            .command-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .line-number {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #ddd;
+                padding-right: 0;
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+            }
+
+            .command-item.copied .line-number {
+                border-bottom-color: rgba(255, 255, 255, 0.3);
+            }
+
+            .command-text {
+                width: 100%;
+                white-space: normal;
+                word-break: break-all;
+                margin-bottom: 10px;
+                padding: 0;
+            }
+
+            .btn-copy {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .copy-feedback {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://securestartups.com/images/default_logo.png" alt="Secure Startups LLC">
+                <div class="logo-text">Secure Startups LLC</div>
+                <nav>
+                    <a href="/">Home</a>
+                    <a href="/achievements">Achievements</a>
+                    <a href="/blogs">Blogs</a>
+                    <a href="/about">About</a>
+                    <a href="/software">Software</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>FFUF Recon Engine</h1>
+            <p class="subtitle">Generate ffuf reconnaissance commands for multiple subdomains</p>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <div class="dashboard-card total">
+                    <div class="dashboard-label">Total Subdomains</div>
+                    <div class="dashboard-number" id="dashboardTotal">0</div>
+                </div>
+                <div class="dashboard-card copied">
+                    <div class="dashboard-label">Copied Commands</div>
+                    <div class="dashboard-number" id="dashboardCopied">0</div>
+                </div>
+                <div class="dashboard-card remaining">
+                    <div class="dashboard-label">Remaining</div>
+                    <div class="dashboard-number" id="dashboardRemaining">0</div>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Input Section -->
+            <div class="input-wrapper">
+                <div class="form-group">
+                    <label for="subdomainsTextarea">Subdomains (one per line)</label>
+                    <textarea id="subdomainsTextarea" placeholder="https://example.com&#10;https://subdomain.example.com&#10;http://test.example.com?param=value&#10;..."></textarea>
+                </div>
+
+                <div class="row-fields">
+                    <div class="form-group" style="position: relative;">
+                        <label for="wordlistSelect">Wordlist Path</label>
+                        <div class="custom-select" id="wordlistSelect" onclick="toggleWordlistDropdown()">
+                            /root/SecLists/Discovery/Web-Content/common.txt
+                        </div>
+                        <div class="dropdown-menu" id="wordlistDropdown">
+                            <div class="dropdown-item selected" onclick="selectWordlist('/root/SecLists/Discovery/Web-Content/common.txt')">
+                                /root/SecLists/Discovery/Web-Content/common.txt
+                            </div>
+                            <div class="dropdown-item" onclick="selectWordlist('/root/SecLists/Discovery/Web-Content/big.txt')">
+                                /root/SecLists/Discovery/Web-Content/big.txt
+                            </div>
+                            <div class="dropdown-item" onclick="selectWordlist('/root/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-big.txt')">
+                                /root/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-big.txt
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="position: relative;">
+                        <label for="threadsSelect">Threads</label>
+                        <div class="custom-select" id="threadsSelect" onclick="toggleThreadsDropdown()">
+                            10
+                        </div>
+                        <div class="dropdown-menu" id="threadsDropdown">
+                            <div class="dropdown-item" onclick="selectThreads('5')">5</div>
+                            <div class="dropdown-item selected" onclick="selectThreads('10')">10 (Default)</div>
+                            <div class="dropdown-item" onclick="selectThreads('20')">20</div>
+                            <div class="dropdown-item" onclick="selectThreads('50')">50</div>
+                            <div class="dropdown-item" onclick="selectThreads('100')">100</div>
+                            <div class="dropdown-item" onclick="selectThreads('200')">200</div>
+                            <div class="dropdown-item" onclick="selectThreads('custom')">Custom</div>
+                        </div>
+                        <div class="custom-threads-input" id="customThreadsInput">
+                            <input type="text" id="customThreadsValue" placeholder="Enter custom thread count" onchange="saveToStorage()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button class="btn-generate" onclick="generateCommands()">
+                    <i class="fas fa-cog"></i> Generate Commands
+                </button>
+                <button class="btn-clear" onclick="clearAll()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+
+            <div id="outputSection" class="output-section" style="display: none;">
+                <div class="output-header">
+                    <h2>Generated Commands</h2>
+                    <div class="output-header-right">
+                        <span class="command-count" id="commandCount">0 commands</span>
+                        <button class="btn-copy-all" id="copyAllBtn" onclick="copyAllCommands()" style="display: none;">
+                            <i class="fas fa-copy"></i> Copy All
+                        </button>
+                    </div>
+                </div>
+                <div id="commandList" class="command-list"></div>
+            </div>
+
+            <div id="emptyMessage" class="empty-message">
+                Enter subdomains and wordlist path, then click "Generate Commands" to get started.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://securestartups.com/privacy-policy">Privacy Policy</a>
+                <a href="https://securestartups.com/terms-and-condition">Terms of Service</a>
+                <a href="mailto:contact@securestartups.com">Contact Support</a>
+                <a href="https://securestartups.com/about/">About Us</a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Secure Startups LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // LocalStorage Keys
+        const STORAGE_KEYS = {
+            SUBDOMAINS: 'ffuf_subdomains',
+            WORDLIST: 'ffuf_wordlist',
+            THREADS: 'ffuf_threads',
+            CUSTOM_THREADS: 'ffuf_custom_threads',
+            COMMANDS: 'ffuf_commands',
+            COPIED_INDICES: 'ffuf_copied_indices'
+        };
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromStorage();
+            setupClickOutside();
+            // Restore commands after loading from storage
+            restoreCommands();
+        });
+
+        // Setup click outside to close dropdowns
+        function setupClickOutside() {
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('#wordlistSelect') && !event.target.closest('#wordlistDropdown')) {
+                    document.getElementById('wordlistDropdown').classList.remove('active');
+                }
+                if (!event.target.closest('#threadsSelect') && !event.target.closest('#threadsDropdown') && !event.target.closest('#customThreadsInput')) {
+                    document.getElementById('threadsDropdown').classList.remove('active');
+                }
+            });
+        }
+
+        // Restore commands from localStorage
+        function restoreCommands() {
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            const copiedIndices = JSON.parse(localStorage.getItem(STORAGE_KEYS.COPIED_INDICES) || '[]');
+            
+            if (commands.length > 0) {
+                displayCommands(commands, copiedIndices);
+                updateDashboard(copiedIndices);
+            }
+        }
+
+        // Toggle wordlist dropdown
+        function toggleWordlistDropdown() {
+            const dropdown = document.getElementById('wordlistDropdown');
+            const threadsDropdown = document.getElementById('threadsDropdown');
+            threadsDropdown.classList.remove('active');
+            dropdown.classList.toggle('active');
+        }
+
+        // Toggle threads dropdown
+        function toggleThreadsDropdown() {
+            const dropdown = document.getElementById('threadsDropdown');
+            const wordlistDropdown = document.getElementById('wordlistDropdown');
+            wordlistDropdown.classList.remove('active');
+            dropdown.classList.toggle('active');
+        }
+
+        // Select wordlist
+        function selectWordlist(path) {
+            document.getElementById('wordlistSelect').textContent = path;
+            document.getElementById('wordlistDropdown').classList.remove('active');
+            
+            // Update selected state
+            document.querySelectorAll('#wordlistDropdown .dropdown-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            saveToStorage();
+        }
+
+        // Select threads
+        function selectThreads(threads) {
+            const customInput = document.getElementById('customThreadsInput');
+            
+            if (threads === 'custom') {
+                document.getElementById('threadsSelect').textContent = 'Custom';
+                customInput.style.display = 'block';
+                document.getElementById('customThreadsValue').focus();
+            } else {
+                document.getElementById('threadsSelect').textContent = threads === '10' ? '10' : threads;
+                customInput.style.display = 'none';
+                document.getElementById('customThreadsValue').value = '';
+            }
+            
+            document.getElementById('threadsDropdown').classList.remove('active');
+            
+            // Update selected state
+            document.querySelectorAll('#threadsDropdown .dropdown-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            saveToStorage();
+        }
+
+        // Get threads value
+        function getThreadsValue() {
+            const threadsDisplay = document.getElementById('threadsSelect').textContent;
+            
+            if (threadsDisplay === 'Custom') {
+                const customValue = document.getElementById('customThreadsValue').value.trim();
+                return customValue || '10';
+            }
+            
+            return threadsDisplay;
+        }
+
+        // Save to localStorage
+        function saveToStorage() {
+            const subdomains = document.getElementById('subdomainsTextarea').value;
+            const wordlist = document.getElementById('wordlistSelect').textContent;
+            const threads = document.getElementById('threadsSelect').textContent;
+            const customThreads = document.getElementById('customThreadsValue').value;
+            
+            localStorage.setItem(STORAGE_KEYS.SUBDOMAINS, subdomains);
+            localStorage.setItem(STORAGE_KEYS.WORDLIST, wordlist);
+            localStorage.setItem(STORAGE_KEYS.THREADS, threads);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_THREADS, customThreads);
+        }
+
+        // Load from localStorage
+        function loadFromStorage() {
+            const subdomains = localStorage.getItem(STORAGE_KEYS.SUBDOMAINS);
+            const wordlist = localStorage.getItem(STORAGE_KEYS.WORDLIST) || '/root/SecLists/Discovery/Web-Content/common.txt';
+            const threads = localStorage.getItem(STORAGE_KEYS.THREADS) || '10';
+            const customThreads = localStorage.getItem(STORAGE_KEYS.CUSTOM_THREADS) || '';
+            
+            if (subdomains) {
+                document.getElementById('subdomainsTextarea').value = subdomains;
+            }
+            
+            document.getElementById('wordlistSelect').textContent = wordlist;
+            document.getElementById('threadsSelect').textContent = threads;
+            
+            if (threads === 'Custom') {
+                document.getElementById('customThreadsInput').style.display = 'block';
+                document.getElementById('customThreadsValue').value = customThreads;
+            }
+        }
+
+        // Extract domain from URL
+        function extractDomain(url) {
+            try {
+                let domain = url.trim();
+                
+                if (domain.startsWith('http://') || domain.startsWith('https://')) {
+                    const urlObj = new URL(domain);
+                    domain = urlObj.hostname;
+                } else if (domain.includes('://')) {
+                    domain = domain.split('://')[1].split('/')[0].split('?')[0];
+                } else {
+                    domain = domain.split('/')[0].split('?')[0];
+                }
+                
+                return domain;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Normalize URL
+        function normalizeUrl(url) {
+            const trimmed = url.trim();
+            
+            if (trimmed === '') {
+                return null;
+            }
+            
+            if (trimmed.toLowerCase().startsWith('http://') || trimmed.toLowerCase().startsWith('https://')) {
+                return trimmed.split('?')[0];
+            } else {
+                return 'https://' + trimmed.split('?')[0];
+            }
+        }
+
+        // Generate FFUF commands
+        function generateCommands() {
+            const subdomainsText = document.getElementById('subdomainsTextarea').value;
+            const wordlistPath = document.getElementById('wordlistSelect').textContent;
+            const threads = getThreadsValue();
+            
+            // Validation
+            if (!subdomainsText.trim()) {
+                showStatus('Please enter at least one subdomain', 'error');
+                return;
+            }
+            
+            if (!wordlistPath.trim()) {
+                showStatus('Please enter a wordlist path', 'error');
+                return;
+            }
+            
+            // Save to storage
+            saveToStorage();
+            
+            // Parse subdomains
+            const subdomains = subdomainsText
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line !== '')
+                .map(line => normalizeUrl(line))
+                .filter(url => url !== null && url !== '');
+            
+            if (subdomains.length === 0) {
+                showStatus('No valid subdomains found', 'error');
+                return;
+            }
+            
+            // Generate commands
+            const commands = subdomains.map(url => {
+                const domain = extractDomain(url);
+                const command = `ffuf -t ${threads} -u ${url}/FUZZ -w ${wordlistPath} | tee ${domain}.txt`;
+                return command;
+            });
+            
+            // Store commands in localStorage
+            localStorage.setItem(STORAGE_KEYS.COMMANDS, JSON.stringify(commands));
+            localStorage.setItem(STORAGE_KEYS.COPIED_INDICES, JSON.stringify([]));
+            
+            // Display commands
+            displayCommands(commands, []);
+            updateDashboard([]);
+            
+            showStatus(`Successfully generated ${commands.length} command(s)`, 'success');
+        }
+
+        // Display commands
+        function displayCommands(commands, copiedIndices = []) {
+            const outputSection = document.getElementById('outputSection');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const commandList = document.getElementById('commandList');
+            const commandCount = document.getElementById('commandCount');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            
+            // Clear previous commands
+            commandList.innerHTML = '';
+            
+            if (commands.length === 0) {
+                outputSection.style.display = 'none';
+                emptyMessage.style.display = 'block';
+                copyAllBtn.style.display = 'none';
+                return;
+            }
+            
+            // Show output section
+            outputSection.style.display = 'block';
+            emptyMessage.style.display = 'none';
+            copyAllBtn.style.display = 'block';
+            
+            // Update command count
+            commandCount.textContent = `${commands.length} command${commands.length !== 1 ? 's' : ''}`;
+            
+            // Create command items
+            commands.forEach((command, index) => {
+                const commandItem = document.createElement('div');
+                commandItem.className = 'command-item';
+                commandItem.id = `command-${index}`;
+                
+                if (copiedIndices.includes(index)) {
+                    commandItem.classList.add('copied');
+                }
+                
+                const lineNumber = document.createElement('span');
+                lineNumber.className = 'line-number';
+                lineNumber.textContent = `${index + 1}`;
+                
+                const commandText = document.createElement('span');
+                commandText.className = 'command-text';
+                commandText.textContent = command;
+                commandText.title = command;
+                
+                const copyButton = document.createElement('button');
+                copyButton.className = 'btn-copy';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                copyButton.onclick = function() {
+                    copyToClipboard(command, commandItem, copyButton, index);
+                };
+                
+                const copyFeedback = document.createElement('span');
+                copyFeedback.className = 'copy-feedback';
+                copyFeedback.textContent = 'Copied!';
+                
+                commandItem.appendChild(lineNumber);
+                commandItem.appendChild(commandText);
+                commandItem.appendChild(copyButton);
+                commandItem.appendChild(copyFeedback);
+                
+                commandList.appendChild(commandItem);
+            });
+        }
+
+        // Copy all commands
+        function copyAllCommands() {
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            
+            if (commands.length === 0) {
+                showStatus('No commands to copy', 'error');
+                return;
+            }
+            
+            // Join all commands with newlines
+            const allCommandsText = commands.join('\n');
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(allCommandsText).then(function() {
+                    showCopyAllFeedback();
+                }).catch(function() {
+                    fallbackCopyAllToClipboard(allCommandsText);
+                });
+            } else {
+                fallbackCopyAllToClipboard(allCommandsText);
+            }
+        }
+
+        // Fallback copy all to clipboard
+        function fallbackCopyAllToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            
+            try {
+                textArea.select();
+                document.execCommand('copy');
+                showCopyAllFeedback();
+            } catch (err) {
+                showStatus('Failed to copy all commands', 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // Show copy all feedback
+        function showCopyAllFeedback() {
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const originalText = copyAllBtn.innerHTML;
+            
+            copyAllBtn.classList.add('copied');
+            copyAllBtn.innerHTML = '<i class="fas fa-check"></i> Copied All!';
+            
+            setTimeout(function() {
+                copyAllBtn.classList.remove('copied');
+                copyAllBtn.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text, commandItem, copyButton, index) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showCopyFeedback(commandItem, copyButton, index);
+                }).catch(function() {
+                    fallbackCopyToClipboard(text, commandItem, copyButton, index);
+                });
+            } else {
+                fallbackCopyToClipboard(text, commandItem, copyButton, index);
+            }
+        }
+
+        // Fallback copy to clipboard
+        function fallbackCopyToClipboard(text, commandItem, copyButton, index) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            
+            try {
+                textArea.select();
+                document.execCommand('copy');
+                showCopyFeedback(commandItem, copyButton, index);
+            } catch (err) {
+                showStatus('Failed to copy command', 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // Show copy feedback
+        function showCopyFeedback(commandItem, copyButton, index) {
+            // Add to copied indices
+            const copiedIndices = JSON.parse(localStorage.getItem(STORAGE_KEYS.COPIED_INDICES) || '[]');
+            if (!copiedIndices.includes(index)) {
+                copiedIndices.push(index);
+                localStorage.setItem(STORAGE_KEYS.COPIED_INDICES, JSON.stringify(copiedIndices));
+            }
+            
+            // Permanently add copied class
+            commandItem.classList.add('copied');
+            
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            updateDashboard(copiedIndices);
+        }
+
+        // Update dashboard
+        function updateDashboard(copiedIndices) {
+            const commands = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMANDS) || '[]');
+            const total = commands.length;
+            const remaining = total - copiedIndices.length;
+            
+            document.getElementById('dashboardTotal').textContent = total;
+            document.getElementById('dashboardCopied').textContent = copiedIndices.length;
+            document.getElementById('dashboardRemaining').textContent = remaining;
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message ${type}`;
+            
+            if (type === 'success') {
+                setTimeout(function() {
+                    statusDiv.className = 'status-message';
+                }, 5000);
+            }
+        }
+
+        // Clear all data
+        function clearAll() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                document.getElementById('subdomainsTextarea').value = '';
+                document.getElementById('wordlistSelect').textContent = '/root/SecLists/Discovery/Web-Content/common.txt';
+                document.getElementById('threadsSelect').textContent = '10';
+                document.getElementById('customThreadsValue').value = '';
+                document.getElementById('customThreadsInput').style.display = 'none';
+                
+                localStorage.removeItem(STORAGE_KEYS.SUBDOMAINS);
+                localStorage.removeItem(STORAGE_KEYS.WORDLIST);
+                localStorage.removeItem(STORAGE_KEYS.THREADS);
+                localStorage.removeItem(STORAGE_KEYS.CUSTOM_THREADS);
+                localStorage.removeItem(STORAGE_KEYS.COMMANDS);
+                localStorage.removeItem(STORAGE_KEYS.COPIED_INDICES);
+                
+                document.getElementById('outputSection').style.display = 'none';
+                document.getElementById('emptyMessage').style.display = 'block';
+                document.getElementById('commandList').innerHTML = '';
+                
+                updateDashboard([]);
+                
+                showStatus('All data cleared successfully', 'success');
+            }
+        }
+
+        // Save on textarea change
+        document.getElementById('subdomainsTextarea').addEventListener('change', saveToStorage);
+    </script>
+</body>
+</html>
